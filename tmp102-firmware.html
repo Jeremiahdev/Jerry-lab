@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TMP102 Sensor Firmware | Jerry-Lab</title>
+  <style>
+    :root { color-scheme: dark; background: #050510; color: #f9fafb; font-family: system-ui, sans-serif; }
+    body { margin: 0; line-height: 1.6; }
+    main { max-width: 47rem; margin: auto; padding: clamp(1rem, 5vw, 3rem); }
+    a { color: #7dd3fc; }
+    a:focus-visible { outline: 2px solid #7dd3fc; outline-offset: 4px; }
+    h1 { font-size: clamp(2rem, 6vw, 3rem); line-height: 1.1; margin: .4rem 0; }
+    h2 { margin: 0; font-size: 1.25rem; }
+    .label { color: #86efac; font-family: ui-monospace, monospace; margin: 1.75rem 0 0; }
+    section { background: #0a0e1c; border: 1px solid #234737; border-radius: .8rem; padding: 1rem 1.25rem; margin: 1rem 0; }
+    section p:last-child { margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav aria-label="Portfolio"><a href="index.html#projects">← All Jerry-Lab projects</a></nav>
+    <p class="label">FIRMWARE / I2C / BENCH DEBUGGING</p>
+    <h1>TMP102 Sensor Firmware</h1>
+    <p>Jeremiah Austin Hughes · STM32 NUCLEO-L432KC · C · STM32CubeMX</p>
+    <section>
+      <h2>What I built</h2>
+      <p>I hand-soldered a TMP102 temperature sensor and configured I2C on a NUCLEO-L432KC. I wrote C code to read the sensor’s temperature register.</p>
+    </section>
+    <section>
+      <h2>What I tested</h2>
+      <p>The sensor didn’t show up consistently during I2C scans. I used those scans to check whether the device responded before troubleshooting the temperature-read code. I haven’t confirmed the root cause of the intermittent detection.</p>
+    </section>
+    <section>
+      <h2>What I learned</h2>
+      <p>A sensor responding on the bus and firmware returning a usable temperature are separate checks. Testing them separately makes it easier to tell where to look when a read fails.</p>
+    </section>
+  </main>
+</body>
+</html>
