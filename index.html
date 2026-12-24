@@ -349,6 +349,41 @@
       color: #bbf7d0;
     }
 
+    /* Project library: prominent categories, compact lab notes */
+    .project-nav {
+      display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center;
+      gap: .6rem; margin: 1rem 0 2.5rem;
+    }
+    .project-nav a {
+      border: 1px solid var(--border-2); background: var(--bg-card); border-radius: 999px;
+      font-size: .86rem; padding: .55rem .95rem;
+    }
+    .project-group { margin-top: 2.5rem; scroll-margin-top: 1.5rem; }
+    .project-group h3 { font-size: clamp(1.25rem, 3vw, 1.5rem); color: var(--accent); margin-bottom: .4rem; }
+    .project-group .grid { align-items: stretch; }
+    .project-group .card-link { display: flex; text-decoration: none; }
+    .project-group .card-link > .card { width: 100%; }
+    .project-group .card-title-row { flex-wrap: wrap; align-items: baseline; }
+    .project-group .card-meta { font-size: .64rem; letter-spacing: .1em; }
+    .project-card { border-color: var(--border-2); padding: 1.35rem; }
+    .lab-card { padding: 1rem; }
+    .project-action { display: block; margin-top: .9rem; font-size: .85rem; color: var(--accent-2); }
+    .project-archive { border-top: 1px solid var(--border-subtle); padding-top: 1.25rem; }
+    .project-archive summary { cursor: pointer; font-weight: 700; font-size: 1.15rem; margin-bottom: 1rem; color: var(--text-main); }
+    .project-archive summary span { display: inline-block; font-size: .8rem; color: var(--text-soft); font-weight: 400; margin-left: .5rem; }
+    .project-nav a:focus-visible, .card-link:focus-visible, .project-archive summary:focus-visible {
+      outline: 2px solid var(--accent-2); outline-offset: 4px;
+    }
+    @media (max-width: 720px) {
+      .project-nav { flex-direction: row; align-items: center; gap: .5rem; }
+      .project-nav a { padding: .45rem .75rem; }
+      .project-card { padding: 1.1rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .wave-path, .wave-path-2 { animation: none; }
+      .card, .btn { transition: none; }
+    }
+
     footer {
       border-top: 1px solid rgba(34,197,94,0.18);
       padding: 1.6rem clamp(1.2rem, 4vw, 2.25rem) 1.8rem;
@@ -394,7 +429,7 @@
       <nav>
         <div class="brand">
           <div class="brand-main">JERRY-LAB</div>
-          <div class="brand-sub">Embedded · IoT · Web</div>
+          <div class="brand-sub">PCB Design · Firmware · Electronics</div>
         </div>
         <ul class="nav-links">
           <li><a href="#projects">Projects</a></li>
@@ -415,7 +450,7 @@
             and then making dashboards that show what’s happening. If it can be measured, I want it on a screen.
           </p>
           <p class="hero-meta">
-            current focus: esp32 · mqtt · raspberry pi · network labs · hardware trainers
+            current focus: PCB design · STM32 · ESP32 · LTspice
           </p>
           <div class="hero-buttons">
             <a href="#projects" class="btn primary"><span>⚡</span><span>View Projects</span></a>
@@ -434,7 +469,7 @@
           </div>
           <div class="panel-body">
             <div><span class="prompt">jerry@lab</span>:~$ whoami</div>
-            <div>embedded / networking / web dashboards</div>
+            <div>PCB design / firmware / electronics lab</div>
             <br/>
             <div><span class="prompt">jerry@lab</span>:~$ signal</div>
             <div class="soft">
@@ -468,169 +503,134 @@
       <!-- PROJECTS -->
       <section id="projects">
         <div class="section-label">projects</div>
-        <h2>Selected engineering projects</h2>
-        <p class="section-sub">
-          Embedded, IoT, networking labs, and hardware builds. Open a linked project for more details.
-        </p>
-
-        <!-- EMBEDDED & IOT -->
-        <div class="section-label" style="margin-top:1.5rem;">embedded & iot</div>
-        <div class="grid grid-3">
-          <!-- MQTT Broker -->
-          <a href="mqtt-broker.html" class="card-link">
-            <article class="card">
-              <div class="card-inner">
-                <div class="card-title-row">
-                  <div class="card-title">MQTT Broker (Raspberry Pi)</div>
-                  <div class="card-meta">iot · messaging</div>
-                </div>
-                <p>
-                  Mosquitto broker on a Raspberry Pi to collect ESP32 sensor data.
-                  Built to support dashboards, remote monitoring, and lab-style testing.
-                </p>
-                <div class="card-tags">
-                  <span class="tag chip-light">Raspberry Pi</span>
-                  <span class="tag">Mosquitto</span>
-                  <span class="tag">MQTT</span>
-                  <span class="tag">Linux</span>
-                </div>
-              </div>
-            </article>
-          </a>
-
-          <!-- Full-Stack MTA -->
-          <article class="card">
-              <div class="card-inner">
-                <div class="card-title-row">
-                  <div class="card-title">Nearby Transit (Full-Stack MTA)</div>
-                  <div class="card-meta">web · realtime</div>
-                </div>
-                <p>
-                  Full-stack app that shows nearby train arrivals. Built toward a clean UI + reliable API caching.
-                </p>
-                <div class="card-tags">
-                  <span class="tag chip-light">Next.js</span>
-                  <span class="tag">API</span>
-                  <span class="tag">Realtime Feeds</span>
-                  <span class="tag">Caching</span>
-                </div>
-              </div>
-          </article>
-
-          <!-- TMP102 firmware -->
-          <a href="tmp102-firmware.html" class="card-link">
-            <article class="card">
-              <div class="card-inner">
-                <div class="card-title-row">
-                  <div class="card-title">TMP102 Sensor Firmware</div>
-                  <div class="card-meta">firmware · i2c</div>
-                </div>
-                <p>
-                  STM32 firmware for reading a TMP102 over I2C, with notes on debugging intermittent sensor detection.
-                </p>
-                <div class="card-tags">
-                  <span class="tag chip-light">C</span>
-                  <span class="tag">I2C</span>
-                  <span class="tag">STM32</span>
-                  <span class="tag">Debug</span>
-                </div>
-              </div>
-            </article>
-          </a>
-        </div>
-
-        <!-- NETWORKING -->
-        <div class="section-label" style="margin-top:2.2rem;">networking · packet tracer</div>
-        <p class="section-sub">
-          Labs built in Cisco Packet Tracer: VLANs, trunking, routing, NAT, and segmentation patterns.
-        </p>
-
-        <div class="grid grid-2">
-          <a href="vlan-lab.html" class="card-link">
-            <article class="card">
-              <div class="card-inner">
-                <div class="card-title-row">
-                  <div class="card-title">VLANs on Single & Multiple Switches</div>
-                  <div class="card-meta">packet tracer</div>
-                </div>
-                <p>
-                  VLAN creation, port assignment, and 802.1Q trunking between switches. Verified isolation with pings.
-                </p>
-                <div class="card-tags">
-                  <span class="tag chip-light">VLANs</span>
-                  <span class="tag">802.1Q</span>
-                  <span class="tag">Switching</span>
-                </div>
-              </div>
-            </article>
-          </a>
-
-          <article class="card">
+        <h2>Engineering project library</h2>
+        <p class="section-sub">My main builds are organized by PCB design and firmware. Smaller simulations and experiments live in Lab Notes.</p>
+        <nav class="project-nav" aria-label="Project categories">
+          <a href="#pcb-design">PCB Design</a>
+          <a href="#firmware">Firmware</a>
+          <a href="#lab-notes">Lab Notes</a>
+          <a href="#other-projects">Other Projects</a>
+        </nav>
+        <div class="project-group" id="pcb-design">
+          <h3>01 / PCB Design</h3>
+          <p class="section-sub">Schematic design, component selection, PCB layout, and hardware assembly.</p>
+          <div class="grid grid-2">
+          <a href="esp32-pcb.html" class="card-link"><article class="card project-card">
             <div class="card-inner">
-              <div class="card-title-row">
-                <div class="card-title">NAT & Screened Subnet</div>
-                <div class="card-meta">packet tracer</div>
-              </div>
-              <p>
-                Router NAT + screened subnet design so internal hosts can access the internet with safer boundaries.
-              </p>
-              <div class="card-tags">
-                <span class="tag chip-light">NAT</span>
-                <span class="tag">Routing</span>
-                <span class="tag">Security</span>
-              </div>
+              <div class="card-title-row"><h4 class="card-title">Custom ESP32 Temperature Node PCB</h4><span class="card-meta">In progress</span></div>
+              <p>A custom board designed around an ESP32 and a temperature sensor, working toward a dedicated MQTT sensor node.</p>
+              <div class="card-tags"><span class="tag chip-light">ESP32</span><span class="tag">PCB layout</span><span class="tag">Temperature sensing</span></div>
+              <span class="project-action">View project →</span>
+            </div>
+          </article></a>
+          <article class="card project-card">
+            <div class="card-inner">
+              <div class="card-title-row"><h4 class="card-title">ESP32 Heart Rate Monitor</h4><span class="card-meta">Prototype</span></div>
+              <p>Designed a two-layer board, hand-soldered through-hole components, and displayed heart-rate readings on an LCD.</p>
+              <div class="card-tags"><span class="tag chip-light">ESP32</span><span class="tag">2-layer PCB</span><span class="tag">Soldering</span><span class="tag">LCD</span></div>
+              
             </div>
           </article>
-        </div>
-
-        <!-- HARDWARE BUILDS -->
-        <div class="section-label" style="margin-top:2.2rem;">hardware builds</div>
-        <p class="section-sub">
-          Physical builds that make learning easier: trainers, test rigs, and boards you can interact with.
-        </p>
-
-        <div class="grid grid-2">
-          <!-- NEW: Digital Logic Trainer -->
-          <a href="digital-trainer.html" class="card-link">
-            <article class="card">
-              <div class="card-inner">
-                <div class="card-title-row">
-                  <div class="card-title">Digital Logic Trainer (IC Gate Trainer)</div>
-                  <div class="card-meta">hardware · lab tool</div>
-                </div>
-                <p>
-                  A hands-on trainer to test digital logic gate ICs with switches, LEDs, and clean wiring—built like a
-                  mini lab instrument for learning and demos.
-                </p>
-                <div class="card-tags">
-                  <span class="tag chip-light">Digital Logic</span>
-                  <span class="tag">TTL/CMOS ICs</span>
-                  <span class="tag">LED Indicators</span>
-                  <span class="tag">Switch Inputs</span>
-                </div>
-              </div>
-            </article>
-          </a>
-
-          <a href="esp32-pcb.html" class="card-link">
-          <article class="card">
+          <article class="card project-card">
             <div class="card-inner">
-              <div class="card-title-row">
-                <div class="card-title">PCB / Circuit Lab Builds</div>
-                <div class="card-meta">hands-on</div>
-              </div>
-              <p>
-                Breadboards → schematics → boards. Focus on wiring discipline, test points, and repeatable results.
-              </p>
-              <div class="card-tags">
-                <span class="tag chip-light">Debug</span>
-                <span class="tag">Multimeter</span>
-                <span class="tag">Soldering</span>
-              </div>
+              <div class="card-title-row"><h4 class="card-title">DC-DC Buck Converter</h4><span class="card-meta">Design study</span></div>
+              <p>Component selection and datasheet calculations for a TPS561208 step-down regulator.</p>
+              <div class="card-tags"><span class="tag chip-light">Power electronics</span><span class="tag">TPS561208</span><span class="tag">Datasheet analysis</span></div>
+              
             </div>
           </article>
-          </a>
+          </div>
         </div>
+        <div class="project-group" id="firmware">
+          <h3>02 / Firmware & Embedded Systems</h3>
+          <p class="section-sub">Microcontroller programming, sensor interfaces, and hardware/software integration.</p>
+          <div class="grid grid-2">
+          <a href="tmp102-firmware.html" class="card-link"><article class="card project-card">
+            <div class="card-inner">
+              <div class="card-title-row"><h4 class="card-title">TMP102 Sensor Firmware</h4><span class="card-meta">In progress</span></div>
+              <p>STM32 firmware for I2C temperature-register reads, with troubleshooting notes on intermittent sensor detection.</p>
+              <div class="card-tags"><span class="tag chip-light">C</span><span class="tag">STM32</span><span class="tag">I2C</span><span class="tag">Debug</span></div>
+              <span class="project-action">View project →</span>
+            </div>
+          </article></a>
+          <a href="mqtt-broker.html" class="card-link"><article class="card project-card">
+            <div class="card-inner">
+              <div class="card-title-row"><h4 class="card-title">MQTT Broker (Raspberry Pi)</h4><span class="card-meta">IoT integration</span></div>
+              <p>Mosquitto broker on a Raspberry Pi to collect ESP32 sensor data for dashboards and remote monitoring.</p>
+              <div class="card-tags"><span class="tag chip-light">Raspberry Pi</span><span class="tag">Mosquitto</span><span class="tag">MQTT</span><span class="tag">Linux</span></div>
+              <span class="project-action">View project →</span>
+            </div>
+          </article></a>
+          <article class="card project-card">
+            <div class="card-inner">
+              <div class="card-title-row"><h4 class="card-title">ESP32 Home Security System</h4><span class="card-meta">Capstone demo</span></div>
+              <p>Integrated door and motion events with an MQTT broker, a Python bridge, and a web dashboard.</p>
+              <div class="card-tags"><span class="tag chip-light">ESP32</span><span class="tag">Python</span><span class="tag">MQTT</span><span class="tag">Firebase</span></div>
+              
+            </div>
+          </article>
+          </div>
+        </div>
+        <div class="project-group" id="lab-notes">
+          <h3>03 / Lab Notes & Subprojects</h3>
+          <p class="section-sub">Smaller experiments documenting circuit theory, simulations, digital logic, and bench testing as I learn.</p>
+          <div class="grid grid-2">
+          <article class="card lab-card">
+            <div class="card-inner">
+              <div class="card-title-row"><h4 class="card-title">LTspice Circuit Simulations</h4><span class="card-meta">Lab notes</span></div>
+              <p>Exploring transient response in RC and RL circuits and comparing simulated waveforms with circuit theory.</p>
+              <div class="card-tags"><span class="tag chip-light">LTspice</span><span class="tag">RC/RL</span><span class="tag">Transients</span></div>
+              
+            </div>
+          </article>
+          <a href="digital-trainer.html" class="card-link"><article class="card lab-card">
+            <div class="card-inner">
+              <div class="card-title-row"><h4 class="card-title">Digital Logic Trainer</h4><span class="card-meta">Hardware build</span></div>
+              <p>Built and tested a PCB-based gate trainer with switches and LED indicators.</p>
+              <div class="card-tags"><span class="tag chip-light">Digital Logic</span><span class="tag">TTL/CMOS ICs</span><span class="tag">Bench testing</span></div>
+              <span class="project-action">View project →</span>
+            </div>
+          </article></a>
+          <article class="card lab-card">
+            <div class="card-inner">
+              <div class="card-title-row"><h4 class="card-title">FPGA & Verilog Design</h4><span class="card-meta">Digital systems</span></div>
+              <p>Designed digital logic circuits and a seven-segment display using Verilog, FPGA hardware, and Quartus.</p>
+              <div class="card-tags"><span class="tag chip-light">Verilog HDL</span><span class="tag">FPGA</span><span class="tag">Quartus</span></div>
+              
+            </div>
+          </article>
+          </div>
+        </div>
+        <details class="project-group project-archive" id="other-projects">
+          <summary>04 / Other Projects <span>Networking &amp; web development</span></summary>
+          <p class="section-sub">Earlier networking and full-stack projects, preserved as part of my engineering journey.</p>
+          <div class="grid grid-2">
+          <article class="card lab-card">
+            <div class="card-inner">
+              <div class="card-title-row"><h4 class="card-title">Nearby Transit (Full-Stack MTA)</h4><span class="card-meta">Web · realtime</span></div>
+              <p>Full-stack app that shows nearby train arrivals. Built toward a clean UI and reliable API caching.</p>
+              <div class="card-tags"><span class="tag chip-light">Next.js</span><span class="tag">API</span><span class="tag">Realtime Feeds</span><span class="tag">Caching</span></div>
+              
+            </div>
+          </article>
+          <a href="vlan-lab.html" class="card-link"><article class="card lab-card">
+            <div class="card-inner">
+              <div class="card-title-row"><h4 class="card-title">VLANs on Single & Multiple Switches</h4><span class="card-meta">Packet Tracer</span></div>
+              <p>VLAN creation, port assignment, and 802.1Q trunking between switches. Verified isolation with pings.</p>
+              <div class="card-tags"><span class="tag chip-light">VLANs</span><span class="tag">802.1Q</span><span class="tag">Switching</span></div>
+              <span class="project-action">View project →</span>
+            </div>
+          </article></a>
+          <article class="card lab-card">
+            <div class="card-inner">
+              <div class="card-title-row"><h4 class="card-title">NAT & Screened Subnet</h4><span class="card-meta">Packet Tracer</span></div>
+              <p>Router NAT and screened subnet design for internal hosts.</p>
+              <div class="card-tags"><span class="tag chip-light">NAT</span><span class="tag">Routing</span><span class="tag">Security</span></div>
+              
+            </div>
+          </article>
+          </div>
+        </details>
       </section>
 
       <!-- SKILLS -->
@@ -728,7 +728,7 @@
         <div class="section-label">contact</div>
         <h2>Let’s build</h2>
         <p class="section-sub">
-          Open to embedded / IoT roles, networking roles, and projects where hardware + software connect.
+          Open to embedded systems, electronics testing, PCB design, and projects where hardware + software connect.
         </p>
 
         <article class="card">
@@ -755,6 +755,11 @@
 
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
+    function openProjectArchive() {
+      if (location.hash === "#other-projects") document.getElementById("other-projects").open = true;
+    }
+    window.addEventListener("hashchange", openProjectArchive);
+    openProjectArchive();
   </script>
 </body>
 </html>
