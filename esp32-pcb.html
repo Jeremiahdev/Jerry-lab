@@ -38,6 +38,8 @@ body{
   var(--bg);
 
   min-height:100vh;
+  line-height:1.65;
+  overflow-wrap:break-word;
 }
 
 /* SIN WAVE BACKGROUND */
@@ -57,7 +59,8 @@ body::after{
   margin:auto;
   padding:2rem 1rem;
   display:grid;
-  grid-template-columns:280px 1fr;
+  grid-template-columns:minmax(0,280px) minmax(0,1fr);
+  align-items:start;
   gap:1.2rem;
 }
 
@@ -102,15 +105,44 @@ body::after{
 
 .gallery{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));
   gap:0.7rem;
 }
 
 .gallery img{
+  display:block;
   width:100%;
+  height:auto;
   border-radius:6px;
   border:1px solid rgba(34,197,94,0.25);
-  cursor:zoom-in;
+
+}
+
+/* Project navigation */
+.back-link{
+  display:block;
+  color:var(--blue);
+  text-decoration:none;
+  font-size:0.85rem;
+  margin-bottom:0.8rem;
+}
+.back-link:hover{text-decoration:underline;}
+.back-link:focus-visible{outline:2px solid var(--blue);outline-offset:3px;}
+
+/* Phone and tablet: full-width overview, then project details */
+@media (max-width:760px){
+  .container{
+    grid-template-columns:minmax(0,1fr);
+    padding:1rem clamp(0.75rem,4vw,1.25rem) 2rem;
+    gap:1rem;
+  }
+  .profile,.content{padding:1rem;min-width:0;}
+  .profile h2{font-size:1.25rem;}
+  .title{font-size:1.25rem;line-height:1.4;}
+  .topbar{padding:0.6rem 0;letter-spacing:0.12em;}
+}
+@media (max-width:520px){
+  .gallery{grid-template-columns:minmax(0,1fr);}
 }
 
 /* RETRO TOP BAR */
@@ -131,6 +163,7 @@ body::after{
 
   <!-- SIDEBAR -->
   <div class="profile">
+    <a href="index.html#projects" class="back-link">← All projects</a>
     <h2>ESP32 PCB</h2>
     <div class="status">STATUS: WORK IN PROGRESS</div>
     <br/>
@@ -189,9 +222,9 @@ body::after{
 
       <div class="gallery">
         <!-- REPLACE WITH YOUR REAL IMAGES -->
-        <img src="images/esp321.PNG"/>
-        <img src="images/esp32.1.PNG"/>
-        <img src="images/esp32.2.PNG"/>
+        <a href="images/esp321.PNG"><img src="images/esp321.PNG" alt="ESP32 PCB development image 1" loading="lazy"/></a>
+        <a href="images/esp32.1.PNG"><img src="images/esp32.1.PNG" alt="ESP32 PCB development image 2" loading="lazy"/></a>
+        <a href="images/esp32.2.PNG"><img src="images/esp32.2.PNG" alt="ESP32 PCB development image 3" loading="lazy"/></a>
         
       </div>
     </div>
