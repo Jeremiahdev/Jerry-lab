@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lab Journal | Jerry-Lab</title><meta name="description" content="Jeremiah Hughes’s engineering learning journal: PCB design, firmware, analog electronics, and simulations."><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#050510;--panel:#0b101d;--text:#f9fafb;--muted:#a5afbd;--green:#22c55e;--cyan:#38bdf8;--line:rgba(56,189,248,.2);font-family:"Space Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--text);line-height:1.7;background:radial-gradient(ellipse at 20% 0%,rgba(56,189,248,.09),transparent 45%),radial-gradient(ellipse at 90% 70%,rgba(34,197,94,.06),transparent 50%),var(--bg)}a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}header,main,footer{max-width:900px;margin:auto;padding:1.4rem clamp(1.1rem,4vw,2rem)}nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:1.2rem}.brand{font:600 .9rem "JetBrains Mono",monospace;letter-spacing:.14em;color:var(--green)}.navlinks{display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem}.intro{padding:2.7rem 0 1rem}.eyebrow,.meta{font:400 .75rem "JetBrains Mono",monospace;color:var(--muted);letter-spacing:.05em}.intro h1{font-size:clamp(2.5rem,7vw,4rem);line-height:1.08;margin:.6rem 0}.intro p{color:var(--muted);max-width:45rem}.index{border:1px solid var(--line);background:var(--panel);border-radius:1rem;padding:1rem 1.25rem;margin-bottom:1.25rem}.index h2{font-size:1rem;margin:0 0 .5rem}.index ul{margin:0;padding-left:1.1rem}.index li{margin:.3rem 0}.note{scroll-margin-top:1.2rem;padding:clamp(1.2rem,4vw,2.2rem);background:var(--panel);border:1px solid var(--line);border-radius:1rem;margin:0 0 1.4rem;overflow-wrap:anywhere}.meta{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:center}.meta span:first-of-type{color:var(--green);text-transform:uppercase}.badge{border-radius:99px;border:1px solid var(--line);padding:.15rem .6rem;color:#dbeafe;font-size:.68rem}.note h2{font-size:clamp(1.55rem,4vw,2.15rem);line-height:1.2;margin:.85rem 0 .6rem}.note h3{font-size:.95rem;margin:1.35rem 0 .25rem;color:#e2e8f0}.note p{color:#cbd5e1;margin:.4rem 0 1rem}.note .lede{font-size:1.02rem;color:#e2e8f0}.next{border-left:3px solid var(--green);padding:.6rem .9rem;background:rgba(34,197,94,.06);margin:1.2rem 0}.next h3{margin:0;color:#a7f3d0}.next p{margin:.25rem 0 0}.permalink,.back{display:inline-block;font-size:.82rem;margin:0 1rem .3rem 0}.permalink{color:var(--muted)}footer{border-top:1px solid var(--line);color:var(--muted);font-size:.8rem}@media(max-width:600px){header,main,footer{padding:1.1rem}.intro{padding:1.5rem 0 .8rem}.navlinks{gap:.7rem}.note{padding:1.1rem}.note h2{font-size:1.55rem}.meta{gap:.4rem .65rem}}
+</style></head><body>
+<header><nav><a class="brand" href="index.html">JERRY-LAB</a><div class="navlinks"><a href="index.html#progress">Progress</a><a href="index.html#projects">Projects</a><a href="index.html#about">About</a></div></nav><div class="intro"><div class="eyebrow">// THE ENGINEERING JOURNEY</div><h1>Lab journal.</h1><p>Experiments, questions, and small wins as I learn electronics and embedded systems. These are working notes rather than polished tutorials; I’ll add results as I test them.</p></div></header>
+<main><nav class="index" aria-label="Journal entries"><h2>Entries</h2><ul><li><a href="#op-amps">Starting with one op-amp at a time</a></li><li><a href="#buck-converter">Designing a 5 V to 3.3 V buck converter</a></li><li><a href="#ltspice-transients">Connecting circuit theory to LTspice</a></li><li><a href="#tmp102-debug">Learning I²C by reading a real sensor</a></li></ul></nav>
+<!-- Add new entries above older ones; give each article a stable id and a date. Update the homepage's latest journal links when adding a new note. -->
+<article class="note" id="op-amps">
+  <div class="meta"><time datetime="2026-12-25">Dec 25, 2026</time><span>Analog &amp; bench</span><span class="badge">Learning</span></div>
+  <h2>Starting with one op-amp at a time</h2><p class="lede">Instead of building an entire function generator at once, I’m breaking the circuit into smaller stages.</p>
+  <h3>What I’m working through</h3><p>I’ve been studying how a function generator works and how op-amps are powered. Seeing the full circuit made me realize I need to understand each stage before putting it all together. I’m starting with the basics: one op-amp on a breadboard, its supply rails, and the relationship between input and output.</p>
+  <aside class="next"><h3>Next step</h3><p>Build and measure a single basic stage before moving on. Add a scope capture once I actually have one.</p></aside>
+  
+  <a class="permalink" href="#op-amps" aria-label="Link to Starting with one op-amp at a time">Link to this entry ↗</a>
+</article>
+<article class="note" id="buck-converter">
+  <div class="meta"><time datetime="2026-12-25">Dec 25, 2026</time><span>PCB design</span><span class="badge">Design in progress</span></div>
+  <h2>Designing a 5 V to 3.3 V buck converter</h2><p class="lede">I’m working through the TPS561208 datasheet and learning how component selection fits into PCB design.</p>
+  <h3>What I’m working through</h3><p>I want to understand why the parts go where they do, not just copy a reference circuit. I’ve been going through the regulator equations and selecting candidate components, including a 4.7 µH inductor. The aim is a 3.3 V supply for embedded electronics. This is still a design study, not a tested power supply.</p>
+  <aside class="next"><h3>Next step</h3><p>Finish checking component ratings, choose actual parts, and make a bill of materials before finalizing the layout.</p></aside>
+  
+  <a class="permalink" href="#buck-converter" aria-label="Link to Designing a 5 V to 3.3 V buck converter">Link to this entry ↗</a>
+</article>
+<article class="note" id="ltspice-transients">
+  <div class="meta"><time datetime="2026-12-13">December 2026</time><span>Simulation</span><span class="badge">Learning</span></div>
+  <h2>Connecting circuit theory to LTspice</h2><p class="lede">After practicing series, parallel, nodal and mesh analysis, I’m moving into RC and RL transient response.</p>
+  <h3>What I’m working through</h3><p>I’m using simulation as a way to make circuit theory more tangible. I want to see how capacitor voltage and inductor current change over time, compare that with calculations, and eventually compare the simulated result with a real circuit on the bench.</p>
+  <aside class="next"><h3>Next step</h3><p>Pick one simple RC circuit, calculate its time constant, run a transient simulation, and save the waveform with my observations.</p></aside>
+  
+  <a class="permalink" href="#ltspice-transients" aria-label="Link to Connecting circuit theory to LTspice">Link to this entry ↗</a>
+</article>
+<article class="note" id="tmp102-debug">
+  <div class="meta"><time datetime="2026-12">December 2026</time><span>Firmware</span><span class="badge">Debugging</span></div>
+  <h2>Learning I²C by reading a real sensor</h2><p class="lede">I’ve been working with STM32 and the TMP102, practicing register reads and investigating intermittent detection.</p>
+  <h3>What I’m working through</h3><p>Working with a real temperature sensor has made I²C feel less abstract. I’ve configured the STM32 interface, written C code to read the temperature register, and used bus scans to investigate inconsistent device detection. I’m keeping track of what works and what doesn’t instead of calling the project finished too early.</p>
+  <aside class="next"><h3>Next step</h3><p>Confirm consistent device detection and compare the readings against a known temperature.</p></aside>
+  <a class="back" href="tmp102-firmware.html">Related project →</a>
+  <a class="permalink" href="#tmp102-debug" aria-label="Link to Learning I²C by reading a real sensor">Link to this entry ↗</a>
+</article>
+<a href="index.html#journal">← Back to Jerry-Lab</a></main><footer>Jerry-Lab · Jeremiah Austin Hughes</footer></body></html>
